@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_unsubscribe_core;
 import std;
 
 fn is_https(u: const u8[:]) -> bool {

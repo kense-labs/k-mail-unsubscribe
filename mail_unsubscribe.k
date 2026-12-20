@@ -1,6 +1,6 @@
 namespace mail_unsubscribe;
 import std;
-import .internal.core;
+import .internal.mail_unsubscribe_core;
 
 struct SuppressionList {
     hashes: u64[16] = [0; 16],
@@ -28,7 +28,7 @@ fn unsubscribe_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn make_token(secret: const u8[:], recipient: const u8[:]) -> u64 {
-    return core::sign_rcpt(secret, recipient);
+    return mail_unsubscribe_core::sign_rcpt(secret, recipient);
 }
 
 fn unsubscribe(
@@ -42,13 +42,13 @@ fn unsubscribe(
     if body != "List-Unsubscribe=One-Click" {
         return UnsubResult { ok: false, rc: 1, total_suppressed: st.count, .. };
     }
-    if !core::is_https(uri) {
+    if !mail_unsubscribe_core::is_https(uri) {
         return UnsubResult { ok: false, rc: 2, total_suppressed: st.count, .. };
     }
-    if recipient.len == 0 || token != core::sign_rcpt(secret, recipient) {
+    if recipient.len == 0 || token != mail_unsubscribe_core::sign_rcpt(secret, recipient) {
         return UnsubResult { ok: false, rc: 3, total_suppressed: st.count, .. };
     }
-    let rh = core::sign_rcpt("rcpt", recipient);
+    let rh = mail_unsubscribe_core::sign_rcpt("rcpt", recipient);
     for i in st.count {
         if st.hashes[i] == rh {
             return UnsubResult { ok: true, rc: 0, already_unsubscribed: true, total_suppressed: st.count };
