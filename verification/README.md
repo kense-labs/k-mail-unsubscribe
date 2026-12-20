@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `147b9957e77df5e73bd0704893d224eb7842d60f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `dea017a34004b69fde4a9c383726bd231757586c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 8058 一键退订处理：校验 List-Unsubscribe=One-Click 正文、HTTPS 退订地址、签名令牌及幂等退订表。
 - [独立判据及枚举](model.k) 生成 8 个观察值，期望为真的有 1 个，为假的有 7 个。
 - 输入边界为One-Click 正文匹配、HTTPS/HTTP 协议、签名匹配及重复退订幂等性组合。
