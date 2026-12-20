@@ -1,6 +1,6 @@
 package {
     name = "mail_unsubscribe"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0539 K 订阅退出处理 (网络服务 / 邮件与消息)"
